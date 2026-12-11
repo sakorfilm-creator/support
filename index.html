@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ចៅយាយ · Grandma's Boy — Support form</title>
+<meta name="description" content="Support the short film ចៅយាយ · Grandma's Boy">
+<meta property="og:title" content="ចូលរួមគាំទ្រខ្សែភាពយន្ត «ចៅយាយ» | Support Grandma's Boy">
+<meta property="og:description" content="Donate and get your certificate · 100% of profit goes to Prey Chum Orphanage Community">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#1f3b5c;--sun:#f2a65a;--ink:#fffaf2;--card:#fffaf2;--txt:#2a2420}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:17px/1.6 "Kantumruy Pro",system-ui,sans-serif;color:var(--ink);
+ background:linear-gradient(180deg,#1f3b5c 0%,#4a6a8a 45%,#e8a36a 85%,#f2c58f 100%);display:flex;flex-direction:column;align-items:center;padding:24px 18px 40px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 2px;text-align:center}
+.sub{opacity:.9;text-align:center;margin:0 0 22px}
+.card{background:var(--card);color:var(--txt);border-radius:18px;padding:22px 20px;max-width:440px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h2{font-size:19px;margin:0 0 10px}
+ol{padding-left:22px;margin:0 0 14px}li{margin:6px 0}
+.dots{display:inline-block;background:#2a2420;color:#fff;border-radius:6px;padding:0 8px;font-weight:700}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:600;border-radius:12px;padding:14px;margin-top:10px;font-size:17px;border:0;width:100%;cursor:pointer;font-family:inherit}
+.primary{background:#c8553d;color:#fff}.ghost{background:#efe6da;color:#2a2420}
+.small{font-size:14px;opacity:.75;margin-top:14px;text-align:center}
+.arrow{position:fixed;top:6px;right:14px;font-size:44px;line-height:1;animation:b 1.2s infinite;display:none}
+@keyframes b{50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.arrow{animation:none}}
+#loading{text-align:center}
+</style>
+</head>
+<body>
+<div class="arrow" id="arrow">↗</div>
+<h1>ចៅយាយ · Grandma's Boy</h1>
+<p class="sub">ចូលរួមគាំទ្រខ្សែភាពយន្ត · Support the film</p>
+
+<div class="card" id="loading"><p>កំពុងបើក Form… / Opening the form…</p></div>
+
+<div class="card" id="guide" hidden>
+  <h2>សូមបើកក្នុង Browser / Please open in your browser</h2>
+  <ol>
+    <li>ចុច <span class="dots">⋯</span> នៅខាងលើស្តាំ<br><small>Tap <b>⋯</b> at the top right</small></li>
+    <li>ជ្រើស «Open in external browser» ឬ «Open in Safari»<br><small>Choose <b>Open in external browser</b> / <b>Open in Safari</b></small></li>
+  </ol>
+  <a class="btn primary" id="tryBtn" href="#">បើកក្នុង Browser · Open in browser</a>
+  <button class="btn ghost" id="copyBtn" type="button">ចម្លងតំណ · Copy link</button>
+  <a class="btn ghost" id="stayBtn" href="#">បន្តនៅទីនេះ · Continue here anyway</a>
+  <p class="small">Form ត្រូវការ Google Account · The form needs a Google sign-in, which works best in Safari/Chrome.</p>
+</div>
+
+<script>
+{
+  const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdOwX17Ok1-dxlWchtgi5DV01P5h7lbKT5uJB6kHXhCsoUlhw/viewform";
+  const SHORT = "https://forms.gle/upVYqdsx68S3V7rQ6";
+  const ua = navigator.userAgent || "";
+  const inApp = /FBAN|FBAV|FB_IAB|FBIOS|FB4A|Instagram|Messenger|Line\/|TikTok|musical_ly|Zalo/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const noFwd = FORM.replace(/^https:\/\//, "");
+  const intentUrl = "intent://" + noFwd + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(FORM) + ";end";
+  const safariUrl = "x-safari-" + FORM;
+
+  const show = () => {
+    document.getElementById("loading").hidden = true;
+    document.getElementById("guide").hidden = false;
+    if (isIOS) document.getElementById("arrow").style.display = "block";
+  };
+  document.getElementById("tryBtn").href = isAndroid ? intentUrl : (isIOS ? safariUrl : FORM);
+  document.getElementById("stayBtn").href = FORM;
+  document.getElementById("copyBtn").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(SHORT); e.target.textContent = "✓ ចម្លងរួច · Copied"; }
+    catch (_) { e.target.textContent = SHORT; }
+  });
+
+  if (!inApp) {
+    location.replace(FORM);                 // laptop / normal browser: go straight to form
+  } else if (isAndroid) {
+    location.href = intentUrl;              // Facebook on Android: jump to Chrome
+    setTimeout(show, 1500);                 // if blocked, show the guide
+  } else {
+    show();                                 // Facebook on iPhone: show guide (can't force Safari)
+  }
+}
+</script>
+</body>
+</html>
